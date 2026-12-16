@@ -2,7 +2,7 @@
 # 201       https://github.com/Marvell-switching/sonic-platform-arm64/pull/17
 # 202..205  https://github.com/sonic-net/sonic-buildimage/pull/28717
 
-0200-esai.mk-1.18.1-200.patch                                       |sonic-buildimage
+0200-esai.mk-1.18.1-250.patch                                       |sonic-buildimage
 #0201-mvcpss-build-with-DMA2-ETH-enabled.patch     |platform/marvell-prestera/sonic-platform-marvell
 0201-mvcpss-build-arm64-with-DMA2-enabled.patch   |platform/marvell-prestera/sonic-platform-marvell
 
@@ -12,3 +12,4 @@
 0205-marvell-gbsyncd-phy-fix-gbsyncd.service-gearbox-Cond.patch     |sonic-buildimage
 0206-sairedis-marvell-syncd-with-mdio_access_use_npu.patch          |src/sonic-sairedis
 0207-marvell-prestera-sswsyncd.patch                                |sonic-buildimage
+0208-orchagent-gearbox-shared-phy-system-port-topology.patch        |src/sonic-swss
