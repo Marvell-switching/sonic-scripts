@@ -1,0 +1,28 @@
+##-------------------------------------------------------------------------------------
+## SONiC 202611 (eSAI 3.0.0 / SAI 1.19.2): patch set for marvell-prestera.
+## Based on the files/202605 set, rebased on sonic-buildimage 202611 (c0c54000e).
+## The pSAI-only patches of files/202605 (29411 Nokia 7215, 3046 sai.mk pSAI P8.20.0) are not
+## part of this series; the eSAI sai.mk change is esai/0200-esai.mk-<ver>.patch.
+##
+## Patches with PR:
+## 0013    https://github.com/sonic-net/sonic-utilities/pull/4419
+## 0041    https://github.com/sonic-net/sonic-buildimage/pull/25468
+## 0064    https://github.com/sonic-net/sonic-buildimage/pull/26484
+##         (context rebased for 202611: the lines after the insertion point changed upstream)
+##-------------------------------------------------------------------------------------
+
+# OPTIONAL or TMP
+0041-buildimage-print-each-build-target-on-separated-line.patch     |sonic-buildimage
+0104-platform-X-arm64-mrvl-pcie-ep-check-reboot-on-EP-miss.patch    |platform/marvell-prestera/mrvl-prestera
+
+# FALCON specific
+0013-sonic_installer-add-sync-before-migration.patch                |src/sonic-utilities
+0064-build_templates-marvell-blacklist-with-kempld.patch            |sonic-buildimage
+0031-Falcon-usb-disk-hung_task-WA.patch                             |sonic-buildimage
+
+0043-marvell-prestera-rpc-pin-ptf_nn_agent.py-to-use-nnpy.patch     |sonic-buildimage
+28010-marvell-platfrom-add-SAI-dependency-to-DOCKER_MGMT_F.patch    |sonic-buildimage
+
+# OPTIONAL: Boot-up Stability by process decoupling
+0060-sonic-ext.target-wrapper-for-sonic.target.patch                |platform/marvell-prestera/mrvl-prestera
+0061-sonic.target-no-install-oveload-for-sonic-ext.target.patch     |platform/marvell-prestera/mrvl-prestera

@@ -1,0 +1,32 @@
+From cb25b2562380adf2c276e40e15f051b3ecec9632 Mon Sep 17 00:00:00 2001
+From: Vladimir Kuk <vkuk@marvell.com>
+Date: Wed, 23 Dec 2026 14:04:48 +0200
+Subject: [PATCH] esai.mk-1.19.2-300
+
+Point platform/marvell-prestera/sai.mk at the eSAI package mrvllibsai_1.19.2-300
+(arm64 only; armhf is not supported by eSAI).
+
+Signed-off-by: Vladimir Kuk <vkuk@marvell.com>
+---
+ platform/marvell-prestera/sai.mk | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/platform/marvell-prestera/sai.mk b/platform/marvell-prestera/sai.mk
+index 047a054e1..cc4c408d6 100644
+--- a/platform/marvell-prestera/sai.mk
++++ b/platform/marvell-prestera/sai.mk
+@@ -2,11 +2,11 @@
+ 
+ BRANCH = master
+ ifeq ($(CONFIGURED_ARCH),arm64)
+-MRVL_SAI_VERSION = 1.18.1-11
++MRVL_SAI_VERSION = 1.19.2-300
+ else ifeq ($(CONFIGURED_ARCH),armhf)
+-MRVL_SAI_VERSION = 1.18.1-11
++MRVL_SAI_VERSION = 1.19.2-not-supported
+ else
+-MRVL_SAI_VERSION = 1.18.1-11
++MRVL_SAI_VERSION = 1.19.2-300
+ endif
+ 
+ MRVL_SAI_URL_PREFIX = https://github.com/Marvell-switching/sonic-marvell-binaries/raw/master/$(CONFIGURED_ARCH)/sai-plugin/$(BRANCH)/
