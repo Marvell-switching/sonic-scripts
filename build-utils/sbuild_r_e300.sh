@@ -38,13 +38,27 @@ esac
 
 rBUILD_PLATFORM_ARCH="-a $rARCH"
 
-#rSAI_DEB="--SAI `pwd`/mrvllibsai_1.19.2-300_${rARCH}.deb"
-#rSAI_DEB="--SAI <URL>/mrvllibsai_1.19.2-300_${rARCH}.deb"
-#---------
-if [[ -z "${rSAI_DEB}" && -n ${MRVLLIBSAI_VER} ]]; then
+# The eSAI package is two files, published together in sonic-marvell-binaries:
+#   mrvllibsai_<ver>_arm64.deb and prestera_hwsku-esai-<ver>.tgz
+# The release package does not carry them. The toolset takes the hwsku tarball from the directory
+# of the deb (local directory or URL directory), so both come from the same place:
+#   - both files in the current directory (own or private build): used as they are;
+#   - otherwise downloaded from SAI_BASE_URL (default: the sonic-marvell-binaries pool).
+SAI_BASE_URL="${SAI_BASE_URL:-https://github.com/Marvell-switching/sonic-marvell-binaries/raw/master/${rARCH}/sai-plugin/master}"
+rSAI_DEB_FILE="mrvllibsai_${MRVLLIBSAI_VER}_${rARCH}.deb"
+rSAI_HWSKU_FILE="prestera_hwsku-esai-${MRVLLIBSAI_VER}.tgz"
+if [ -n "${MRVLLIBSAI_VER}" ]; then
     rSAI_VER="--SAI_VER ${MRVLLIBSAI_VER}"
-    if [ -f "./mrvllibsai_${MRVLLIBSAI_VER}_${rARCH}.deb" ]; then
-        rSAI_DEB="--SAI `pwd`/mrvllibsai_${MRVLLIBSAI_VER}_${rARCH}.deb"
+    if [ -f "./${rSAI_DEB_FILE}" ]; then
+        if [ ! -f "./${rSAI_HWSKU_FILE}" ]; then
+            echo "ERROR: ./${rSAI_DEB_FILE} is present, but ./${rSAI_HWSKU_FILE} is not beside it."
+            echo "       Put both files in the current directory, or remove the deb to download both from"
+            echo "       ${SAI_BASE_URL}"
+            exit 1
+        fi
+        rSAI_DEB="--SAI $(pwd)/${rSAI_DEB_FILE}"
+    else
+        rSAI_DEB="--SAI ${SAI_BASE_URL}/${rSAI_DEB_FILE}"
     fi
 fi
 
@@ -60,6 +74,7 @@ echo "<< Release build-configuration (eSAI 3.0.0 / r_e300)"
 echo "SONIC_BRANCH=$SONIC_BRANCH"
 echo "SONIC_COMMIT_ID=$SONIC_COMMIT_ID"
 echo "MRVLLIBSAI_VER=$MRVLLIBSAI_VER"
+echo "SAI package: ${rSAI_DEB#--SAI }  (hwsku ${rSAI_HWSKU_FILE} from the same directory)"
 echo "CANONIC_BUILD=$CANONIC_BUILD"
 echo ">>"
 echo "Run in directory $(pwd)"

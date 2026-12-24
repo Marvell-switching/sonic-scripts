@@ -5,9 +5,11 @@
 #   ./build-utils/create-script-tarball-esai.sh <SONIC_BRANCH> <RELEASE>
 #   e.g. ./build-utils/create-script-tarball-esai.sh 202611 e300
 #
-# The package carries files/<SONIC_BRANCH> (without teralynx, other branch-tests and the
-# hwsku tarballs of other eSAI versions), the build scripts, README.md and
-# build-utils/sbuild_r_<RELEASE>.sh (written for the release: SONiC commit, eSAI package version).
+# The package carries files/<SONIC_BRANCH> (without teralynx and any hwsku tarball), the build scripts,
+# README.md and build-utils/sbuild_r_<RELEASE>.sh (written for the release: SONiC commit, eSAI package version).
+# The eSAI package (mrvllibsai_<ver>_arm64.deb and prestera_hwsku-esai-<ver>.tgz) is not in the repository
+# or in the package: the sbuild script downloads both from sonic-marvell-binaries, or uses the two files
+# found in its directory. The hwsku tarball is never kept under files/<SONIC_BRANCH>.
 #
 # pSAI-only series lines: files/<SONIC_BRANCH>/series_marvell-prestera may be shared with a pSAI
 # package. If it lists the pSAI-only patches below, they are removed from the packaged copy only
@@ -46,24 +48,13 @@ if grep -q -E "$PSAI_ONLY_PATCHES_RE" "$SERIES"; then
     echo "Removed pSAI-only patch lines from the packaged series_marvell-prestera"
 fi
 
-# Keep only the hwsku tarball of this release (the release number is the part after the last '-')
-REL_NUM="${RELEASE#e}"
-HWSKU_EXCLUDES=()
-for f in "$STAGE/files/$BRANCH"/prestera_hwsku-esai-*.tgz; do
-    [ -e "$f" ] || continue
-    case "$(basename "$f")" in
-        prestera_hwsku-esai-*-"${REL_NUM}".tgz) ;;
-        *) HWSKU_EXCLUDES+=(--exclude="files/$BRANCH/$(basename "$f")") ;;
-    esac
-done
-
 rm -f "$R_TAR_GZ"
 tar czf "$R_TAR_GZ" -C "$STAGE" \
     --exclude="files/$BRANCH/tl" \
     --exclude="files/$BRANCH/*teralynx*" \
     --exclude="files/$BRANCH/prestera_hwsku.tgz" \
+    --exclude="files/$BRANCH/prestera_hwsku-esai-*.tgz" \
     --exclude="files/$BRANCH/1" \
-    "${HWSKU_EXCLUDES[@]}" \
     "files/$BRANCH" \
     sonic_build_script.sh \
     marvell_sonic_patch_script.sh \
