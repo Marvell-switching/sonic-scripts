@@ -400,6 +400,26 @@ The eSAI version-number is bigger than 100 — 110 for C1.1.0, 200 for C2.0.0, 2
 
 For example — `mrvllibsai_1.18.1-200_arm64.deb`, `prestera_hwsku-esai-1.18.1-200.tgz`, `r_e200.tar.gz`
 
+### eSAI 3.0.0 over SAI 1.19.2 on SONiC 202611
+
+| Item | Value |
+|------|-------|
+| SONiC branch / commit | `202611` / `c0c54000e` |
+| eSAI package | `mrvllibsai_1.19.2-300_arm64.deb`, `prestera_hwsku-esai-1.19.2-300.tgz` (arm64 only) |
+| Patch set | `files/202611/` (`series_marvell-prestera` and `esai/series`) |
+| Release package | `build-utils/release-packages/r_e300.tar.gz`, built by `build-utils/create-script-tarball-esai.sh 202611 e300` |
+| Build | `./sbuild_r_e300.sh` from the unpacked package |
+
+The two eSAI package files are published in
+[sonic-marvell-binaries](https://github.com/Marvell-switching/sonic-marvell-binaries)
+(`arm64/sai-plugin/master/` and `arm64/sai-plugin/202611.referenceCopy/`) and are **not** part of this repository or of
+`r_e300.tar.gz`. `sbuild_r_e300.sh` downloads both from `SAI_BASE_URL` (default: the `master` pool of that repository);
+the toolset takes the hwsku tarball from the same directory as the deb. For a private or not yet published package put
+both files in the directory of `sbuild_r_e300.sh` (the script stops when only the deb is there), or set `SAI_BASE_URL`
+to another directory that holds both.
+The 202611 set is derived from the 202605 one and keeps only what an eSAI build needs: the pSAI-only patches
+(`29411`, `3046`) are not part of the 202611 series. Patches `0064` and `0207` carry rebased context for 202611.
+
 ## Frequently Asked Questions (FAQ)
 
 * [How to build on a specific SONiC commit-id?](#faq-sonic-commit-id)
